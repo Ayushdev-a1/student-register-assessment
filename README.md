@@ -39,7 +39,9 @@ POST and PUT accept JSON with `name`, `classLevel` (`XI` or `XII`), `stream` (`S
 ## Structure
 
 ```text
-Backend/src/server.js       Express API, validation, MongoDB connection
+Backend/src/server.js       Express setup, errors, MongoDB connection
+Backend/src/models/        Mongoose student schema
+Backend/src/routes/        Student API and request validation
 Frontend/src/main.jsx      Page and filter state
 Frontend/src/components/   Student form and records table
 Frontend/src/hooks/        Student API state and actions
@@ -50,7 +52,7 @@ deliverables/              Desktop and mobile screenshots, demo video
 
 ## Verification
 
-Run `npm run build` in `Frontend`. With both servers running, `node scripts/capture.mjs` in `Frontend` creates fictional sample records and checks create, search, class filtering, and edit while saving screenshots and a short demo. The script expects the frontend on port 5174 and the API origin to be configured accordingly; edit `base` in the script if necessary. Its sample records stay in the configured local database.
+Run `npm run build` in `Frontend`. With both servers running, `node scripts/capture.mjs` in `Frontend` creates fictional sample records and checks create, search, class filtering, and edit while saving screenshots and a short demo. The script expects the frontend on port 5174 and the API origin to be configured accordingly; edit `base` in the script if necessary. Run it only against a disposable local database because its fictional sample records stay there.
 
 ## Submission materials
 
