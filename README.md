@@ -16,12 +16,12 @@ Node.js 20+, npm, and a running MongoDB instance (local or hosted).
 
 1. Clone this repository and open its root folder.
 2. In `Backend`, run `npm install`, copy `.env.example` to `.env`, and set `MONGODB_URI`. Keep `.env` private.
-3. In `Frontend`, run `npm install`. If the API is not at `http://localhost:5000/api`, copy `.env.example` to `.env` and set `VITE_API_URL`.
+3. In `Frontend`, run `npm install`. The Vite development server proxies `/api` to `http://localhost:5001`, so no frontend environment file is needed locally.
 4. Start MongoDB.
 5. Run `npm run dev` in `Backend` and `Frontend` in separate terminals.
 6. Open the URL printed by Vite, normally `http://localhost:5173`.
 
-The API allows the origin set in `Backend/.env` as `CLIENT_ORIGIN`. If Vite selects another port, update this value and restart the API.
+The API uses port 5001 by default because macOS may use port 5000. Open the exact URL printed by Vite if port 5173 is occupied. For a separately hosted frontend, set `VITE_API_URL` to the full API URL and set `CLIENT_ORIGIN` in `Backend/.env` to that frontend's origin.
 
 ## API
 
@@ -52,7 +52,7 @@ deliverables/              Desktop and mobile screenshots, demo video
 
 ## Verification
 
-Run `npm run build` in `Frontend`. With both servers running, `node scripts/capture.mjs` in `Frontend` creates fictional sample records and checks create, search, class filtering, and edit while saving screenshots and a short demo. The script expects the frontend on port 5174 and the API origin to be configured accordingly; edit `base` in the script if necessary. Run it only against a disposable local database because its fictional sample records stay there.
+Run `npm run build` in `Frontend`. With both servers running, `node scripts/capture.mjs` in `Frontend` creates fictional sample records and checks create, search, class filtering, and edit while saving screenshots and a short demo. The script expects the frontend on port 5174; edit `base` in the script if Vite uses another port. Run it only against a disposable local database because its fictional sample records stay there.
 
 ## Submission materials
 

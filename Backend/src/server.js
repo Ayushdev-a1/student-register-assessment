@@ -30,8 +30,8 @@ if (!uri) {
 mongoose
   .connect(uri)
   .then(() => {
-    app.listen(Number(process.env.PORT) || 5000, () =>
-      console.log(`API listening on ${process.env.PORT || 5000}`),
+    app.listen(Number(process.env.PORT) || 5001, () =>
+      console.log(`API listening on ${process.env.PORT || 5001}`),
     );
   })
   .catch((error) => {
