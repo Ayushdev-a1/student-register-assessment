@@ -48,15 +48,12 @@ Frontend/src/main.jsx      Page and filter state
 Frontend/src/components/   Student form and records table
 Frontend/src/hooks/        Student API state and actions
 Frontend/src/style.css     Responsive visual system
-Frontend/scripts/          Browser capture script
 deliverables/              Desktop and mobile screenshots, demo video
 ```
 
 ## Verification
 
-Run `npm run build` in `Frontend`. With both servers running, `node scripts/capture.mjs` in `Frontend` creates fictional sample records and checks create, search, class filtering, and edit while saving screenshots. The script expects the frontend on port 5174; edit `base` in the script if Vite uses another port. Run it only against a disposable local database because its fictional sample records stay there.
-
-Run `node scripts/record-demo.mjs` in `Frontend` to record a 55-second walkthrough of adding, editing, searching, filtering, deleting, and the mobile layout. It uses fictional records and removes the records it creates. The script expects the frontend on port 5173; set `DEMO_URL` if it runs elsewhere. After reviewing the candidate video, replace `deliverables/demo.webm` with `deliverables/demo-candidate.webm`.
+Run `npm run build` in `Frontend`. With both servers running, check that you can add a fictional student, search and filter the list, edit the record, then delete it. The submitted screenshots and 55-second demo in `deliverables/` show these flows on desktop and mobile.
 
 ## Submission materials
 
