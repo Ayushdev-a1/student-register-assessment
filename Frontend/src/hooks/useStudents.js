@@ -8,7 +8,10 @@ async function request(path, options) {
     headers: { "Content-Type": "application/json", ...options?.headers },
   });
   if (response.status === 204) return null;
-  const data = await response.json().catch(() => ({}));
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error("The student API returned an unexpected response. Restart the frontend dev server.");
+  }
+  const data = await response.json();
   if (!response.ok) throw new Error(data.message || "Request failed");
   return data;
 }
@@ -21,7 +24,9 @@ export function useStudents() {
   async function refresh() {
     setLoading(true);
     try {
-      setStudents(await request("/students"));
+      const records = await request("/students");
+      if (!Array.isArray(records)) throw new Error("The student API did not return a student list");
+      setStudents(records);
       setError("");
     } catch (error) {
       setError(error.message);

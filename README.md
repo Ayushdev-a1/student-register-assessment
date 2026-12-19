@@ -23,6 +23,8 @@ Node.js 20+, npm, and a running MongoDB instance (local or hosted).
 
 The API uses port 5001 by default because macOS may use port 5000. Open the exact URL printed by Vite if port 5173 is occupied. For a separately hosted frontend, set `VITE_API_URL` to the full API URL and set `CLIENT_ORIGIN` in `Backend/.env` to that frontend's origin.
 
+If `/api/students` returns the app's HTML instead of JSON, restart the Vite server so it loads `vite.config.js`. The frontend displays a readable API error if it receives a non-JSON response.
+
 ## API
 
 | Method | Route | Purpose |
