@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { mkdirSync, renameSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 
 const base = "http://localhost:5174";
 const out = "../deliverables";
@@ -11,7 +11,6 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({
   viewport: { width: 1440, height: 900 },
-  recordVideo: { dir: out, size: { width: 1280, height: 800 } },
 });
 const page = await context.newPage();
 page.on("pageerror", (error) => console.log("Browser error:", error.message));
@@ -59,8 +58,6 @@ try {
     "Screenshots captured; create, search, filter, and edit verified",
   );
 } finally {
-  const video = page.video();
   await context.close();
-  if (video) renameSync(await video.path(), `${out}/demo.webm`);
   await browser.close();
 }
